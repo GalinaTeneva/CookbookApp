@@ -11,14 +11,14 @@ namespace Cookbook.Data.Repository
         {
         }
 
-        public Task<List<Ingredient>> FindByNormalizedNamesAsync(ICollection<string> normalizedNames)
+        public async Task<List<Ingredient>> FindByNormalizedNamesAsync(ICollection<string> normalizedNames)
         {
             if(normalizedNames.Count == 0)
-                return Task.FromResult(new List<Ingredient>());
+                return await Task.FromResult(new List<Ingredient>());
 
             string[] names = normalizedNames.ToArray();
 
-            return DbSet.Where(i => names.Contains(i.Name.ToLower())).ToListAsync();
+            return await DbSet.Where(i => names.Contains(i.Name.ToLower())).ToListAsync();
         }
     }
 }

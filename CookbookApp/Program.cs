@@ -24,6 +24,7 @@ namespace Cookbook
             builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
             builder.Services.AddScoped<ICategoryRepository,  CategoryRepository>();
             builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
+            builder.Services.AddScoped<IPlannedMealRepository, PlannedMealRepository>();
 
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>
             {
@@ -41,6 +42,7 @@ namespace Cookbook
             builder.Services.AddScoped<IRecipeService, RecipeService>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<IIngredientService, IngredientService>();
+            builder.Services.AddScoped<IPlannedMealService, PlannedMealService>();
 
             builder.Services.AddControllersWithViews();
 
