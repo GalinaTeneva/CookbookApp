@@ -2,7 +2,7 @@
 {
     public class PlannedMealDayViewModel
     {
-        public DateOnly Date { get; set; }
+        public string Date { get; set; } = null!;
 
         public IReadOnlyList<PlannedMealViewModel> Meals { get; set; }
             = Array.Empty<PlannedMealViewModel>();

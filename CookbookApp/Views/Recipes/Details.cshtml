@@ -1,5 +1,6 @@
-﻿
+﻿@using static Cookbook.Common.ApplicationConstants;
 @model DisplayRecipeViewModel
+
 @{
     ViewData["Title"] = Model.Title;
 
@@ -77,6 +78,7 @@
                     <input id="planned-date"
                            name="plannedDate"
                            type="date"
+                           value="@DateTime.Today.ToString(PlannedMealHtmlDateFormat)"
                            class="form-control"
                            required />
 

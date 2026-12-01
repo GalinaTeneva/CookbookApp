@@ -3,6 +3,8 @@ using Cookbook.Services.Data.PlannedMeal.Response;
 using Cookbook.Web.ViewModels.PlannedMeal;
 using Microsoft.AspNetCore.Mvc;
 
+using static Cookbook.Common.ApplicationConstants;
+
 namespace Cookbook.Controllers
 {
     public class PlansController : BaseController
@@ -29,7 +31,7 @@ namespace Cookbook.Controllers
                 .OrderBy(group => group.Key)
                 .Select(group => new PlannedMealDayViewModel
                 {
-                    Date = group.Key,
+                    Date = group.Key.ToString(PlannedMealDisplayDateFormat),
                     Meals = group.OrderBy(meal => meal.Id)
                     .Select(meal => new PlannedMealViewModel
                     {

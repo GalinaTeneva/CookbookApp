@@ -4,7 +4,9 @@ using Cookbook.Data.Repository.Contracts;
 using Cookbook.Services.Core;
 using Cookbook.Services.Core.Contracts;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace Cookbook
 {
@@ -44,6 +46,17 @@ namespace Cookbook
             builder.Services.AddScoped<IIngredientService, IngredientService>();
             builder.Services.AddScoped<IPlannedMealService, PlannedMealService>();
 
+            builder.Services.Configure<RequestLocalizationOptions>(options =>
+            {
+                CultureInfo culture = new CultureInfo("en-GB");
+
+                options.DefaultRequestCulture = new RequestCulture(culture);
+                options.SupportedCultures = new[] { culture };
+                options.SupportedUICultures = new[] { culture };
+
+                options.RequestCultureProviders.Clear();
+            });
+
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
@@ -69,6 +82,8 @@ namespace Cookbook
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
+
+            app.UseRequestLocalization();
 
             app.UseRouting();
 
