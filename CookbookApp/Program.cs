@@ -44,6 +44,9 @@ namespace Cookbook
             builder.Services.AddScoped<IIngredientService, IngredientService>();
             builder.Services.AddScoped<IPlannedMealService, PlannedMealService>();
 
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
@@ -53,6 +56,9 @@ namespace Cookbook
             {
                 app.UseDeveloperExceptionPage();
                 app.UseMigrationsEndPoint();
+
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
             else
             {

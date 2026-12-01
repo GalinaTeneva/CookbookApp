@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Cookbook.Controllers
 {
     [Authorize]
+    [AutoValidateAntiforgeryToken]
     public abstract class BaseController : Controller
     {
         protected bool IsUserAuthenticated()

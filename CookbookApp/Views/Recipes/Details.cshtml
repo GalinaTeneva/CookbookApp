@@ -59,6 +59,50 @@
         </div>
     </header>
 
+    <section class="card shadow-sm mb-4" aria-labelledby="meal-plan-title">
+        <div class="card-body p-4">
+            <h2 id="meal-plan-title" class="h4 text-success mb-3">
+                Make it a meal
+            </h2>
+
+            <form id="meal-plan-form"
+                  data-recipe-id="@Model.Id">
+                @Html.AntiForgeryToken()
+
+                <label for="planned-date" class="form-label">
+                    When would you like to cook this?
+                </label>
+
+                <div class="d-flex flex-column flex-sm-row gap-2">
+                    <input id="planned-date"
+                           name="plannedDate"
+                           type="date"
+                           class="form-control"
+                           required />
+
+                    <button id="schedule-meal"
+                            type="submit"
+                            class="btn btn-success"
+                            disabled>
+                        Plan This Meal
+                    </button>
+
+                    <button id="cancel-planned-meal"
+                            type="button"
+                            class="btn btn-outline-danger"
+                            hidden>
+                        Cancel Planned Meal
+                    </button>
+                </div>
+
+                <p id="meal-plan-status"
+                   class="small mt-3 mb-0"
+                   role="status"
+                   aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
     <div class="row g-4">
         <div class="col-lg-4">
             <section class="card shadow-sm mb-4"
@@ -166,3 +210,6 @@
     </div>
 </section>
 
+@section Scripts {
+    <script src="~/js/meal-planner.js" asp-append-version="true" defer></script>
+}

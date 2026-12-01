@@ -40,8 +40,7 @@
         @foreach (var day in Model)
         {
             var dateValue = day.Date.ToString(
-                "yyyy-MM-dd",
-                System.Globalization.CultureInfo.InvariantCulture);
+                "yyyy-MM-dd");
             var headingId = $"planned-date-{dateValue}";
 
             <section class="mb-5" aria-labelledby="@headingId">

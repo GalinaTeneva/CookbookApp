@@ -93,7 +93,10 @@ namespace Cookbook.Common
         {
             public const string RecipeRequiredMessage = "Please select a recipe for the planned meal.";
             public const string UserRequiredMessage = "The planned meal creator is required.";
-            public const string PlannedDateRequiredMessage = "Please select a date for the planned meal.";
+            public const string PlannedDateRequiredMessage = "A valid date for the planned meal is required";
+
+            public const string RecipeIdRequiredMessage = "A valid recipe ID is required.";
+            public const string UserIdRequiredMessage = "A valid User ID is required";
         }
 
         /// <summary>
@@ -108,6 +111,15 @@ namespace Cookbook.Common
             public const string QuantityLengthMessage = "The quantity on line {0} must be between {1} and {2} characters.";
             public const string NameLengthMessage = "The ingredient name on line {0} must be between {1} and {2} characters.";
             public const string DuplicateIngredientMessage = "Ingredient '{0}' on line {1} appears more than once in this recipe.";
+        }
+
+        public static class PlannedMealServiceErrorMessages
+        {
+            public const string RecipeNotFound = "The recipe was not found.";
+
+            public const string RecipeAlreadyPlanned = "This recipe is already planned for that date.";
+
+            public const string PlannedMealNotFound = "The planned meal was not found.";
         }
     }
 }
