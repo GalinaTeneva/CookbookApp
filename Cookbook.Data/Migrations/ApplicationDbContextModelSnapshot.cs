@@ -581,24 +581,6 @@ namespace Cookbook.Data.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "4dd95024-058e-44aa-a548-8d28b38a6e41",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "07e472fc-414e-41b5-bc7a-ac8311bd3d4c",
-                            Email = "test@gmail.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "TEST@GMAIL.COM",
-                            NormalizedUserName = "TEST@GMAIL.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEK0kDhOdnphQFSvKSvPYdGrHr7ZCA75uuLyeG1pNwKWb3H2I8Hd5xNNagTlm3PjijQ==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "618536a2-0e39-49aa-add1-5fdd9a337ff5",
-                            TwoFactorEnabled = false,
-                            UserName = "test@gmail.com"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>

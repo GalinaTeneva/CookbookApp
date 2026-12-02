@@ -40,6 +40,8 @@ namespace Cookbook
                 options.Password.RequiredLength = 4;
 
                 options.SignIn.RequireConfirmedAccount = false;
+
+                options.Stores.MaxLengthForKeys = 128;
             })
                 .AddRoles<IdentityRole>()
                 .AddUserManager<UserManager<IdentityUser>>()

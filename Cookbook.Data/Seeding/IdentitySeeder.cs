@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
+using System.Security.Claims;
 
+using Cookbook.Data.Configuration;
 using static Cookbook.Common.ApplicationConstants;
 
 namespace Cookbook.Data.Seeding
@@ -62,6 +64,54 @@ namespace Cookbook.Data.Seeding
 
             if (!result.Succeeded)
                 throw new InvalidOperationException($"Admin user {adminEmail} can't be added to role {AdminRoleName}");
+        }
+
+        public static void SeedTestUser(IServiceProvider serviceProvider, string email, string password)
+        {
+            UserManager<IdentityUser> userManager = serviceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            CookbookDbContext context = serviceProvider.GetRequiredService<CookbookDbContext>();
+            const string initializedClaimType = "TestUserCredentialsInitialized";
+
+            string userId = UserConfiguration.SeedUser.Id;
+
+            using var transaction = context.Database.BeginTransaction();
+            IdentityUser? user = userManager.FindByIdAsync(userId).GetAwaiter().GetResult();
+
+            if (user != null)
+            {
+                var claims = userManager.GetClaimsAsync(user).GetAwaiter().GetResult();
+                if (claims.Any(claim => claim.Type == initializedClaimType && claim.Value == "true"))
+                    return;
+
+                user.UserName = email;
+                user.Email = email;
+                user.EmailConfirmed = true;
+                EnsureTestUserSeedSucceeded(userManager.UpdateAsync(user).GetAwaiter().GetResult());
+
+                string token = userManager.GeneratePasswordResetTokenAsync(user).GetAwaiter().GetResult();
+                EnsureTestUserSeedSucceeded(userManager.ResetPasswordAsync(user, token, password).GetAwaiter().GetResult());
+            }
+            else
+            {
+                user = new IdentityUser(email)
+                {
+                    Id = userId,
+                    Email = email,
+                    EmailConfirmed = true
+                };
+
+                EnsureTestUserSeedSucceeded(userManager.CreateAsync(user, password).GetAwaiter().GetResult());
+            }
+
+            EnsureTestUserSeedSucceeded(userManager.AddClaimAsync(user,
+                new Claim(initializedClaimType, "true")).GetAwaiter().GetResult());
+            transaction.Commit();
+        }
+
+        private static void EnsureTestUserSeedSucceeded(IdentityResult result)
+        {
+            if (!result.Succeeded)
+                throw new InvalidOperationException("Test user could not be initialized.");
         }
     }
 }
