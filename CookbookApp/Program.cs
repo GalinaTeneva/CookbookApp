@@ -3,10 +3,12 @@ using Cookbook.Data.Repository;
 using Cookbook.Data.Repository.Contracts;
 using Cookbook.Services.Core;
 using Cookbook.Services.Core.Contracts;
+using Cookbook.Web.Infrastructure.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
+
 
 namespace Cookbook
 {
@@ -28,7 +30,7 @@ namespace Cookbook
             builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
             builder.Services.AddScoped<IPlannedMealRepository, PlannedMealRepository>();
 
-            builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+            builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
             {
                 options.User.RequireUniqueEmail = true;
 
@@ -39,6 +41,11 @@ namespace Cookbook
 
                 options.SignIn.RequireConfirmedAccount = false;
             })
+                .AddRoles<IdentityRole>()
+                .AddUserManager<UserManager<IdentityUser>>()
+                .AddSignInManager<SignInManager<IdentityUser>>()
+                .AddDefaultTokenProviders()
+                .AddDefaultUI()
                 .AddEntityFrameworkStores<CookbookDbContext>();
 
             builder.Services.AddScoped<IRecipeService, RecipeService>();
@@ -63,6 +70,8 @@ namespace Cookbook
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
+
+            app.UseDefaultRoles();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

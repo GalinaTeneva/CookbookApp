@@ -9,6 +9,7 @@
     <Project Path="Cookbook.Services.Data/Cookbook.Services.Data.csproj" Id="2bc2c62e-965a-4578-bb53-4e6c24d4d180" />
   </Folder>
   <Folder Name="/Web/">
+    <Project Path="Cookbook.Web.Infrastructure/Cookbook.Web.Infrastructure.csproj" Id="d53cfad6-292c-490f-b791-5de1dcaea4af" />
     <Project Path="Cookbook.Web.ViewModels/Cookbook.Web.ViewModels.csproj" Id="079c252a-7805-4270-b491-09e41ba06b9d" />
     <Project Path="CookbookApp/Cookbook.csproj" />
   </Folder>
