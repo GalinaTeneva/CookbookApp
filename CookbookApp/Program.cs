@@ -71,8 +71,6 @@ namespace Cookbook
 
             var app = builder.Build();
 
-            app.UseDefaultRoles();
-
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
@@ -105,6 +103,8 @@ namespace Cookbook
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
             app.MapRazorPages();
+
+            app.UseDefaultRoles(app.Configuration);
 
             app.Run();
         }
