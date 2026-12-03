@@ -75,21 +75,27 @@ namespace Cookbook.Data.Seeding
             string userId = UserConfiguration.SeedUser.Id;
 
             using var transaction = context.Database.BeginTransaction();
+
             IdentityUser? user = userManager.FindByIdAsync(userId).GetAwaiter().GetResult();
+
+            bool credentialsInitialized = false;
 
             if (user != null)
             {
                 var claims = userManager.GetClaimsAsync(user).GetAwaiter().GetResult();
-                if (claims.Any(claim => claim.Type == initializedClaimType && claim.Value == "true"))
-                    return;
+                credentialsInitialized = claims.Any(claim =>
+                claim.Type == initializedClaimType && claim.Value == "true");
 
-                user.UserName = email;
-                user.Email = email;
-                user.EmailConfirmed = true;
-                EnsureTestUserSeedSucceeded(userManager.UpdateAsync(user).GetAwaiter().GetResult());
+                if(!credentialsInitialized)
+                {
+                    user.UserName = email;
+                    user.Email = email;
+                    user.EmailConfirmed = true;
+                    EnsureTestUserSeedSucceeded(userManager.UpdateAsync(user).GetAwaiter().GetResult());
 
-                string token = userManager.GeneratePasswordResetTokenAsync(user).GetAwaiter().GetResult();
-                EnsureTestUserSeedSucceeded(userManager.ResetPasswordAsync(user, token, password).GetAwaiter().GetResult());
+                    string token = userManager.GeneratePasswordResetTokenAsync(user).GetAwaiter().GetResult();
+                    EnsureTestUserSeedSucceeded(userManager.ResetPasswordAsync(user, token, password).GetAwaiter().GetResult());
+                }                
             }
             else
             {
@@ -103,8 +109,20 @@ namespace Cookbook.Data.Seeding
                 EnsureTestUserSeedSucceeded(userManager.CreateAsync(user, password).GetAwaiter().GetResult());
             }
 
-            EnsureTestUserSeedSucceeded(userManager.AddClaimAsync(user,
+            bool isInUserRole = userManager.IsInRoleAsync(user, UserRoleName).GetAwaiter().GetResult();
+
+            if(!isInUserRole)
+            {
+                EnsureTestUserSeedSucceeded(userManager.AddToRoleAsync(user, UserRoleName).GetAwaiter().GetResult());
+            }
+
+            if(!credentialsInitialized)
+            {
+                EnsureTestUserSeedSucceeded(userManager.AddClaimAsync(user,
                 new Claim(initializedClaimType, "true")).GetAwaiter().GetResult());
+                transaction.Commit();
+            }
+
             transaction.Commit();
         }
 
