@@ -120,7 +120,6 @@ namespace Cookbook.Data.Seeding
             {
                 EnsureTestUserSeedSucceeded(userManager.AddClaimAsync(user,
                 new Claim(initializedClaimType, "true")).GetAwaiter().GetResult());
-                transaction.Commit();
             }
 
             transaction.Commit();

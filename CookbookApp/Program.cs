@@ -4,7 +4,6 @@ using Cookbook.Data.Repository.Contracts;
 using Cookbook.Services.Core;
 using Cookbook.Services.Core.Contracts;
 using Cookbook.Web.Infrastructure.Extensions;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
@@ -26,29 +25,11 @@ namespace Cookbook
 
             //TODO: Implement Auto repositories registration via Reflection
             builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
-            builder.Services.AddScoped<ICategoryRepository,  CategoryRepository>();
+            builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
             builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
             builder.Services.AddScoped<IPlannedMealRepository, PlannedMealRepository>();
 
-            builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
-            {
-                options.User.RequireUniqueEmail = true;
-
-                options.Password.RequireLowercase = false;
-                options.Password.RequireUppercase = false;
-                options.Password.RequireNonAlphanumeric = false;
-                options.Password.RequiredLength = 4;
-
-                options.SignIn.RequireConfirmedAccount = false;
-
-                options.Stores.MaxLengthForKeys = 128;
-            })
-                .AddRoles<IdentityRole>()
-                .AddUserManager<UserManager<IdentityUser>>()
-                .AddSignInManager<SignInManager<IdentityUser>>()
-                .AddDefaultTokenProviders()
-                .AddDefaultUI()
-                .AddEntityFrameworkStores<CookbookDbContext>();
+            builder.Services.AddApplicationIdentity(builder.Configuration);
 
             builder.Services.AddScoped<IRecipeService, RecipeService>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
