@@ -1,0 +1,118 @@
+﻿@{
+	ViewData["Title"] = "Administration";
+}
+
+<section class="bg-light rounded-3 px-4 py-5 p-md-5 mb-5">
+	<div class="row align-items-center g-4">
+		<div class="col-lg-8">
+			<p class="text-success fw-bold text-uppercase small mb-3">
+				Cookbook administration
+			</p>
+			<h1 id="admin-title" class="display-5 fw-bold mb-3">
+				Your administration hub.
+				<span class="d-block text-success">Keep Cookbook organised.</span>
+			</h1>
+
+			<p class="lead text-muted mb-0">
+				Welcome to your administration area.
+			</p>
+		</div>
+
+		<div class="col-lg-4 text-lg-end">
+			<a asp-area=""
+			asp-controller="Home"
+			asp-action="Index"
+			class="btn btn-outline-success btn-lg">
+				Back to Cookbook
+			</a>
+		</div>
+	</div>
+</section>
+
+<section class="mb-5">
+	<div class="mb-4">
+		<p class="text-success fw-bold text-uppercase small mb-2">
+			Your workspace
+		</p>
+
+		<h2 id="workspace-title" class="fw-bold">
+			Everything in its place
+		</h2>
+
+	</div>
+
+	<div class="row row-cols-1 row-cols-md-2 g-4">
+		<div class="col">
+			<article class="card h-100 border-0 bg-light">
+				<div class="card-body p-4 d-flex flex-column">
+
+					<h3 class="h4 mt-3">Category management</h3>
+
+					<p class="text-muted mb-4">
+						Create, update, and delete category entries.
+					</p>
+
+					<div class="mt-auto">
+						<a asp-area=""
+						   asp-controller="CategoryManagement"
+						   asp-action="Index"
+						   class="btn btn-success">
+							Manage Categories
+						</a>
+					</div>
+				</div>
+			</article>
+		</div>
+
+		<div class="col">
+			<article class="card h-100 border-0 bg-light">
+				<div class="card-body p-4 d-flex flex-column">
+
+					<h3 class="h4 mt-3">User management</h3>
+
+					<p class="text-muted mb-4">
+						Add, edit, or remove users and assign roles.
+					</p>
+
+					<div class="mt-auto">
+						<a asp-area=""
+						   asp-controller="UserManagement"
+						   asp-action="Index"
+						   class="btn btn-success">
+							Manage Users
+						</a>
+					</div>
+				</div>
+			</article>
+		</div>
+	</div>
+</section>
+
+<section class="border-top pt-4 mb-5">
+	<div class="row align-items-center g-4">
+		<div class="col-lg-6">
+			<h2 id="admin-note-title" class="h5 mb-2">
+				Back to your kitchen
+			</h2>
+
+			<p class="text-muted mb-0">
+				Revisit your favourite recipes or plan your next meal.
+			</p>
+		</div>
+
+		<div class="col-lg-6 d-flex flex-wrap gap-2 justify-content-lg-end">
+			<a asp-area=""
+			   asp-controller="Recipes"
+			   asp-action="Index"
+			   class="btn btn-outline-secondary">
+				Open My Cookbook
+			</a>
+			<a asp-area=""
+			   asp-controller="Plans"
+			   asp-action="Index"
+			   class="btn btn-outline-secondary">
+				View My Meal Plans
+			</a>
+		</div>
+	</div>
+</section>

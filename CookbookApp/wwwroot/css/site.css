@@ -38,3 +38,20 @@ body {
     color: #198754;
 }
 
+.admin-dropdown .dropdown-item {
+    padding: 0.5rem 1rem;
+    color: #212529;
+}
+
+.admin-dropdown .dropdown-item:hover,
+.admin-dropdown .dropdown-item:focus {
+    color: #198754;
+    background-color: #e8f3ec;
+}
+
+.admin-dropdown .dropdown-item.active,
+.admin-dropdown .dropdown-item:active {
+    color: #fff;
+    background-color: #198754;
+}
+

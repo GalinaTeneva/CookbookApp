@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using static Cookbook.Common.ApplicationConstants;
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -28,6 +30,20 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Plans" asp-action="Index">My Meal Plans</a>
                         </li>
+
+                        @if (User.IsInRole(AdminRoleName))
+                        {
+                            <li class="nav-item dropdown admin-dropdown">
+                                <a class="nav-link dropdown-toggle text-success" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Admin
+                                </a>
+                                <div class="dropdown-menu border rounded-3 shadow-sm p-2" aria-labelledby="adminDropdown">
+                                    <a class="dropdown-item rounded-2" asp-area="Admin" asp-controller="UserManagement" asp-action="Index">Manage Users</a>
+                                    <a class="dropdown-item rounded-2" asp-area="Admin" asp-controller="CategoriesManagement" asp-action="Index">Manage Categories</a>
+                                </div>
+                            </li>
+                        }
+
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
