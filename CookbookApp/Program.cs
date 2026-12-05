@@ -82,6 +82,8 @@ namespace Cookbook
             app.UseAuthentication();
             app.UseAuthorization();
 
+            app.UseAdminHomePageRedirection("/Admin/Home");
+
             app.MapControllerRoute(
                 name: "areas",
                 pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
