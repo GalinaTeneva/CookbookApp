@@ -16,14 +16,23 @@
                 <span class="d-block text-success">Your cookbook.</span>
             </h1>
 
-            <p class="lead text-muted mb-4">
-                A home for family favourites, weeknight staples, and
-                delicious discoveries. Keep the recipes you love
-                together and make every meal worth remembering.
-            </p>
+            @if (isSignedIn)
+            {
+                <p class="fs-3 fw-semibold text-success mb-4">
+                    Welcome, @User.Identity!.Name!
+                </p>
+            }
+            else
+            {
+                <p class="lead text-muted mb-4">
+                    A home for family favourites, weeknight staples, and
+                    delicious discoveries. Keep the recipes you love
+                    together and make every meal worth remembering.
+                </p>
+            }
 
             <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
-                @if(isSignedIn)
+                @if (isSignedIn)
                 {
                     <a asp-controller="Recipes"
                        asp-action="MyRecipes"
