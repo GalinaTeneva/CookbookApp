@@ -1,0 +1,33 @@
+﻿@using static Cookbook.Common.ApplicationConstants;
+
+<script>
+    toastr.options = {
+        closeButton: true,
+        positionClass: "toast-bottom-full-width",
+        timeOut: 5000,
+         showDuration: 300,
+         hideDuration: 1500,
+    };
+</script>
+
+@if(TempData.ContainsKey(ErrorNotificationKey))
+{
+	<script>window.addEventListener("load", function() {
+		toastr.error(@Json.Serialize(TempData[ErrorNotificationKey]));
+		})
+	</script>
+}
+else if (TempData.ContainsKey(WarningNotificationKey))
+{
+	<script>window.addEventListener("load", function() {
+		toastr.warning(@Json.Serialize(TempData[WarningNotificationKey]));
+		})
+	</script>
+}
+else if(TempData.ContainsKey(SuccessNotificationKey))
+{
+	<script>window.addEventListener("load", function() {
+		toastr.success(@Json.Serialize(TempData[SuccessNotificationKey]));
+		})
+	</script>
+}
