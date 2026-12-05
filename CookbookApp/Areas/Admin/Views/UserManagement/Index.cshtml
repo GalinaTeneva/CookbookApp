@@ -1,0 +1,106 @@
+﻿@using Cookbook.Areas.Admin.ViewModels
+@using static Cookbook.Common.ApplicationConstants
+@model IEnumerable<UserManagementEntryViewModel>
+
+@{
+    ViewData["Title"] = "User Management";
+    string[] applicationRoles = ViewData["ApplicationRoles"] as string[] ?? Array.Empty<string>();
+    var users = Model?.ToArray() ?? Array.Empty<UserManagementEntryViewModel>();
+}
+
+<section class="bg-light rounded-3 p-4 p-md-5 mb-4">
+    <p class="text-success fw-bold text-uppercase small mb-2">
+        Cookbook administration
+    </p>
+    <h1 class="display-5 fw-bold text-success mb-3">User Management</h1>
+    <p class="lead text-muted mb-0">
+        Manage accounts and roles for your Cookbook community.
+    </p>
+</section>
+
+<div class="mb-4">
+    <a asp-area="Admin" asp-controller="Home" asp-action="Index"
+       class="btn btn-outline-success">
+        Back to Dashboard
+    </a>
+</div>
+
+<div class="table-responsive border rounded-3 shadow-sm mb-5">
+    <table class="table table-hover align-middle mb-0">
+        <caption class="px-3">Cookbook users and their assigned roles</caption>
+        <thead class="table-light">
+            <tr>
+                <th scope="col" class="text-success p-3">Email</th>
+                <th scope="col" class="text-success p-3">Roles</th>
+                <th scope="col" class="text-success text-center p-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (users.Length == 0)
+            {
+                <tr>
+                    <td colspan="3" class="text-center text-muted p-5">
+                        No users to display.
+                    </td>
+                </tr>
+            }
+            @foreach (var user in users)
+            {
+                <tr>
+                    <td class="p-3 text-break">@user.Email</td>
+                    <td class="p-3">
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (string role in user.Roles)
+                            {
+                                <span class="badge bg-success rounded-pill px-3 py-2">@role</span>
+                            }
+                            @if (user.Roles.Count == 0)
+                            {
+                                <span class="text-muted small">No roles assigned</span>
+                            }
+                        </div>
+                    </td>
+                    <td class="p-3">
+                        <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+                            @if (user.Roles.Contains(AdminRoleName))
+                            {
+                                <span class="text-muted small fw-semibold">Cannot edit Admin</span>
+                            }
+                            else
+                            {
+                                <form method="post" asp-area="Admin" asp-controller="UserManagement"
+                                      asp-action="AssignRole" class="d-flex align-items-center gap-2 flex-wrap">
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <label for="roleDropdown-@user.Id" class="visually-hidden">
+                                        Role for @user.Email
+                                    </label>
+                                    <select id="roleDropdown-@user.Id" name="roleName"
+                                            class="form-select form-select-sm w-auto"
+                                            disabled="@(applicationRoles.Length == 0)">
+                                        @foreach (string role in applicationRoles)
+                                        {
+                                            <option value="@role" selected="@(user.Roles.Contains(role))">@role</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-success btn-sm"
+                                            disabled="@(applicationRoles.Length == 0)">
+                                        Assign
+                                    </button>
+                                    <button type="submit" asp-area="Admin" asp-controller="UserManagement"
+                                            asp-action="RemoveRole" class="btn btn-outline-success btn-sm"
+                                            disabled="@(applicationRoles.Length == 0)">
+                                        Remove
+                                    </button>
+                                </form>
+                                <form method="post" asp-area="Admin" asp-controller="UserManagement" asp-action="DeleteUser">
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
