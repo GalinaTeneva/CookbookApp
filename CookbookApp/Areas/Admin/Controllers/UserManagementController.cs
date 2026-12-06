@@ -1,5 +1,4 @@
-﻿using Cookbook.Areas.Admin.ViewModels;
-using Cookbook.Data.Migrations;
+﻿using Cookbook.Areas.Admin.ViewModels.UserManagement;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

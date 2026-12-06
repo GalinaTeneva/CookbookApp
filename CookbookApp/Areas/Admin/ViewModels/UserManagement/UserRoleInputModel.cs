@@ -1,7 +1,6 @@
-﻿using Cookbook.Data.Migrations;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace Cookbook.Areas.Admin.ViewModels
+namespace Cookbook.Areas.Admin.ViewModels.UserManagement
 {
     public class UserRoleInputModel
     {

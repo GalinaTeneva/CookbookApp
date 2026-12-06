@@ -1,6 +1,4 @@
-﻿using System.Reflection.Metadata.Ecma335;
-
-namespace Cookbook.Common
+﻿namespace Cookbook.Common
 {
     public static class NotificationMessages
     {

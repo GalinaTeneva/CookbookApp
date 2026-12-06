@@ -1,4 +1,4 @@
-﻿namespace Cookbook.Areas.Admin.ViewModels
+﻿namespace Cookbook.Areas.Admin.ViewModels.UserManagement
 {
     public class UserManagementEntryViewModel
     {
