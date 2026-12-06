@@ -5,6 +5,8 @@ namespace Cookbook.Common
     /// </summary>
     public static class ErrorMessages
     {
+        public const string GeneralErrorMessage = "There was an unexpected error with your request. Please try again!";
+
         /// <summary>
         /// Provides validation error messages for recipe properties and required ingredient input.
         /// </summary>

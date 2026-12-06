@@ -1,7 +1,10 @@
 ﻿using Cookbook.Areas.Admin.ViewModels.CategoryManagement;
 using Cookbook.Services.Core.Contracts;
-using Cookbook.Services.Data.Genre;
+using Cookbook.Services.Data.Category.Enums;
+using Cookbook.Services.Data.Category.Response;
 using Microsoft.AspNetCore.Mvc;
+
+using static Cookbook.Common.ErrorMessages;
 
 namespace Cookbook.Areas.Admin.Controllers
 {
@@ -17,7 +20,7 @@ namespace Cookbook.Areas.Admin.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            IEnumerable<GetAllCategoriesResponseData> allCategories = await categoryService
+            IEnumerable<GetCategoryResponseData> allCategories = await categoryService
                 .GetAllCategoriesAsync();
 
             IEnumerable<CategoryManagementEntryViewModel> categoryViewModels = allCategories
@@ -28,6 +31,35 @@ namespace Cookbook.Areas.Admin.Controllers
                 });
 
             return View(categoryViewModels);
+        }
+
+        [HttpGet]
+        public IActionResult Add()
+        {
+            return View(new AddCategoryInputModel());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Add(AddCategoryInputModel inputModel)
+        {
+            if (!ModelState.IsValid)
+                return View(inputModel);
+
+            CategoryServiceStatusResponseModel statusResponse = await categoryService.AddCategoryAsync(inputModel.Name);
+
+            if (statusResponse.Status == CategoryServiceResponseStatus.InvalidRequest)
+            {
+                ModelState.AddModelError(string.Empty, "The category information is invalid.");
+                return View(inputModel);
+            }
+
+            if(statusResponse.Status != CategoryServiceResponseStatus.Success)
+            {
+                ModelState.AddModelError(string.Empty, GeneralErrorMessage);
+                return View(inputModel);
+            }
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

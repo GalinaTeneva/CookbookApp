@@ -1,5 +1,5 @@
 ﻿using Cookbook.Services.Core.Contracts;
-using Cookbook.Services.Data.Genre;
+using Cookbook.Services.Data.Category.Response;
 using Cookbook.Services.Data.Ingredient.Response;
 using Cookbook.Services.Data.Recipe.Enums;
 using Cookbook.Services.Data.Recipe.Request;
@@ -10,6 +10,8 @@ using Cookbook.Web.ViewModels.Ingredient;
 using Cookbook.Web.ViewModels.Overview;
 using Cookbook.Web.ViewModels.Recipe;
 using Microsoft.AspNetCore.Mvc;
+
+using static Cookbook.Common.ErrorMessages;
 
 namespace Cookbook.Controllers
 {
@@ -158,7 +160,7 @@ namespace Cookbook.Controllers
             RecipeServiceStatusResponseModel statusResponse = await recipeService.AddRecipeToUserRecipeListAsync(addRecipeToUserRecipeList);
             if (statusResponse.Status == RecipeServiceResponseStatus.GeneralError)
             {
-                ModelState.AddModelError(string.Empty, "There was an unexpected error with your request. Please try again!");
+                ModelState.AddModelError(string.Empty, GeneralErrorMessage);
                 inputModel.Categories = await GetAllCategoriesViewModelAsync();
 
                 return View(inputModel);
@@ -392,7 +394,7 @@ namespace Cookbook.Controllers
 
         private async Task<IEnumerable<AllCategoriesViewModel>> GetAllCategoriesViewModelAsync()
         {
-            IEnumerable<GetAllCategoriesResponseData> allCategories = await categoryService.GetAllCategoriesAsync();
+            IEnumerable<GetCategoryResponseData> allCategories = await categoryService.GetAllCategoriesAsync();
 
             IEnumerable<AllCategoriesViewModel> allCategoriesViewModels = allCategories
                 .Select(c => new AllCategoriesViewModel()

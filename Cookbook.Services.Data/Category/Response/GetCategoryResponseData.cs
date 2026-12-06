@@ -1,6 +1,6 @@
-﻿namespace Cookbook.Services.Data.Genre
+﻿namespace Cookbook.Services.Data.Category.Response
 {
-    public class GetAllCategoriesResponseData
+    public class GetCategoryResponseData
     {
         public int Id { get; set; }
 

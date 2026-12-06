@@ -1,17 +1,57 @@
-﻿using Cookbook.Data.Repository.Contracts;
+﻿using Cookbook.Data.Models;
+using Cookbook.Data.Repository.Contracts;
 using Cookbook.Services.Core.Contracts;
-using Cookbook.Services.Data.Genre;
+using Cookbook.Services.Data.Category.Enums;
+using Cookbook.Services.Data.Category.Response;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace Cookbook.Services.Core
 {
     public class CategoryService : ICategoryService
     {
         private readonly ICategoryRepository categoryRepository;
+        private readonly ILogger<CategoryService> logger;
 
-        public CategoryService(ICategoryRepository categoryRepository)
+        public CategoryService(ICategoryRepository categoryRepository, ILogger<CategoryService> logger)
         {
             this.categoryRepository = categoryRepository;
+            this.logger = logger;
+        }
+
+        public async Task<CategoryServiceStatusResponseModel> AddCategoryAsync(string name)
+        {
+            CategoryServiceStatusResponseModel response = new CategoryServiceStatusResponseModel
+            {
+                Status = CategoryServiceResponseStatus.GeneralError
+            };
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                response.Status = CategoryServiceResponseStatus.InvalidRequest;
+                return response;
+            }
+
+            try
+            {
+                Category newCategory = new Category
+                {
+                    Name = name.Trim()
+                };
+
+                await categoryRepository.AddAsync(newCategory);
+                await categoryRepository.SaveChangesAsync();
+
+                response.Status = CategoryServiceResponseStatus.Success;
+            }
+            catch(Exception ex)
+            {
+                logger.LogError(ex, "An error occurred while adding a new category.");
+                response.Status = CategoryServiceResponseStatus.GeneralError;
+                response.ErrorMessages = new List<string> { ex.Message };
+            }
+
+            return response;
         }
 
         public async Task<bool> CategoryExistsAsync(int categoryId)
@@ -21,11 +61,11 @@ namespace Cookbook.Services.Core
                 .AnyAsync(c => c.Id == categoryId);
         }
 
-        public async Task<IEnumerable<GetAllCategoriesResponseData>> GetAllCategoriesAsync()
+        public async Task<IEnumerable<GetCategoryResponseData>> GetAllCategoriesAsync()
         {
             return await categoryRepository
                 .AllAsNoTracking()
-                .Select(c => new GetAllCategoriesResponseData()
+                .Select(c => new GetCategoryResponseData()
                 {
                     Id = c.Id,
                     Name = c.Name
@@ -33,5 +73,6 @@ namespace Cookbook.Services.Core
                 .OrderBy(c => c.Name)
                 .ToArrayAsync();
         }
+
     }
 }
