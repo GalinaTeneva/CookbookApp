@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 using static Cookbook.Common.ApplicationConstants;
+using static Cookbook.Common.NotificationMessages;
 
 namespace Cookbook.Areas.Admin.Controllers
 {
@@ -56,7 +57,7 @@ namespace Cookbook.Areas.Admin.Controllers
 
             if(dbUser == null)
             {
-                TempData[ErrorNotificationKey] = "The user you are trying to modify no longer exists!";
+                TempData[ErrorNotificationKey] = UserNotFound;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -64,7 +65,7 @@ namespace Cookbook.Areas.Admin.Controllers
 
             if(userInRole)
             {
-                TempData[WarningNotificationKey] = "User is already in role!";
+                TempData[WarningNotificationKey] = UserAlreadyInRole;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -72,11 +73,11 @@ namespace Cookbook.Areas.Admin.Controllers
 
             if(!result.Succeeded)
             {
-                TempData[ErrorNotificationKey] = "Unexpected error occurred! Please try again later!";
+                TempData[ErrorNotificationKey] = UnexpectedError;
                 return RedirectToAction(nameof(Index));
             }
 
-            TempData[SuccessNotificationKey] = "User role assigned successfully!";
+            TempData[SuccessNotificationKey] = RoleAssignedSuccessfully;
 
             return RedirectToAction(nameof(Index));
         }
