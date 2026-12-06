@@ -15,5 +15,7 @@ namespace Cookbook.Common
         public const string RoleNotFound = "The role you are trying to modify no longer exists.";
 
         public const string RoleRemovedSuccessfully = "User role removed successfully!";
+
+        public const string UserDeletedSuccessfully = "User deleted successfully!";
     }
 }

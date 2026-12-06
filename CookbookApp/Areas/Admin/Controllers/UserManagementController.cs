@@ -1,4 +1,5 @@
 ﻿using Cookbook.Areas.Admin.ViewModels;
+using Cookbook.Data.Migrations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -114,6 +115,33 @@ namespace Cookbook.Areas.Admin.Controllers
             }
 
             TempData[SuccessNotificationKey] = RoleRemovedSuccessfully;
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteUser([FromForm] string? userId)
+        {
+            if (string.IsNullOrWhiteSpace(userId))
+                return BadRequest();
+
+            IdentityUser? dbUser = await userManager.FindByIdAsync(userId);
+
+            if(dbUser == null)
+            {
+                TempData[ErrorNotificationKey] = UserNotFound;
+                return RedirectToAction(nameof(Index));
+            }
+
+            IdentityResult result = await userManager.DeleteAsync(dbUser);
+
+            if(!result.Succeeded)
+            {
+                TempData[ErrorNotificationKey] = UnexpectedError;
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData[SuccessNotificationKey] = UserDeletedSuccessfully;
 
             return RedirectToAction(nameof(Index));
         }
