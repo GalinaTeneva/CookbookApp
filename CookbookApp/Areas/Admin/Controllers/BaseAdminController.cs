@@ -7,6 +7,7 @@ namespace Cookbook.Areas.Admin.Controllers
 {
     [Area("Admin")]
     [Authorize(Roles = AdminRoleName)]
+    [AutoValidateAntiforgeryToken]
     public abstract class BaseAdminController : Controller
     {
     }
