@@ -1,4 +1,6 @@
-﻿(() => {
+﻿
+//TODO: Refactor the file: Use toaste.js for the notification and put the messages in constants
+(() => {
     "use strict";
 
     const form = document.getElementById("meal-plan-form");

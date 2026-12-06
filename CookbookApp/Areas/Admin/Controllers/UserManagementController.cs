@@ -81,5 +81,41 @@ namespace Cookbook.Areas.Admin.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpPost]
+        public async Task<IActionResult> RemoveRole(UserRoleInputModel inputModel)
+        {
+
+            if (!ModelState.IsValid)
+                return BadRequest();
+
+            IdentityUser? dbUser = await userManager.FindByIdAsync(inputModel.UserId);
+
+            if(dbUser == null)
+            {
+                TempData[ErrorNotificationKey] = UserNotFound;
+                return RedirectToAction(nameof(Index));
+            }
+
+            IdentityRole? dbRole = await roleManager.FindByNameAsync(inputModel.RoleName);
+
+            if(dbRole == null)
+            {
+                TempData[ErrorNotificationKey] = RoleNotFound;
+                return RedirectToAction(nameof(Index));
+            }
+
+            IdentityResult result = await userManager.RemoveFromRoleAsync(dbUser, inputModel.RoleName);
+
+            if(!result.Succeeded)
+            {
+                TempData[ErrorNotificationKey] = UnexpectedError;
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData[SuccessNotificationKey] = RoleRemovedSuccessfully;
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
