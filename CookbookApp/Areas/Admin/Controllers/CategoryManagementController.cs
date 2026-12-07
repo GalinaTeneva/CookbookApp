@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using static Cookbook.Common.ErrorMessages;
 using static Cookbook.Common.NotificationMessages;
+using static Cookbook.Common.ApplicationConstants;
 
 namespace Cookbook.Areas.Admin.Controllers
 {
@@ -54,12 +55,13 @@ namespace Cookbook.Areas.Admin.Controllers
                 return View(inputModel);
             }
 
-            if(statusResponse.Status != CategoryServiceResponseStatus.Success)
+            if (statusResponse.Status != CategoryServiceResponseStatus.Success)
             {
                 ModelState.AddModelError(string.Empty, GeneralErrorMessage);
                 return View(inputModel);
             }
 
+            TempData[SuccessNotificationKey] = CategoryAddedSuccessfully;
             return RedirectToAction(nameof(Index));
         }
 
@@ -97,12 +99,19 @@ namespace Cookbook.Areas.Admin.Controllers
             if (statusResponse.Status == CategoryServiceResponseStatus.NotFound)
                 return NotFound();
 
+            if (statusResponse.Status == CategoryServiceResponseStatus.InvalidRequest)
+            {
+                ModelState.AddModelError(string.Empty, InvalidCategoryInformation);
+                return View(inputModel);
+            }
+
             if(statusResponse.Status != CategoryServiceResponseStatus.Success)
             {
                 ModelState.AddModelError(string.Empty, GeneralErrorMessage);
                 return View(inputModel);
             }
 
+            TempData[SuccessNotificationKey] = CategoryEditedSuccessfully;
             return RedirectToAction(nameof(Index));
         }
 
@@ -140,12 +149,11 @@ namespace Cookbook.Areas.Admin.Controllers
 
             CategoryServiceStatusResponseModel statusResponse = await categoryService.DeleteCategoryAsync(id);
 
-            //if (statusResponse.Status == CategoryServiceResponseStatus.NotFound)
-            //    return NotFound();
-
-
             if (statusResponse.Status == CategoryServiceResponseStatus.Success)
+            {
+                TempData[SuccessNotificationKey] = CategoryDeletedSuccessfully;
                 return RedirectToAction(nameof(Index));
+            }
             
 
             CategoryManagementEntryViewModel viewModel = new CategoryManagementEntryViewModel

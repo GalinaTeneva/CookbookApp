@@ -19,5 +19,12 @@
         public const string CategoryCanNotBeDeleted = "This category cannot be deleted.";
 
         public const string InvalidCategoryInformation = "The category information is invalid.";
+
+        public const string CategoryAddedSuccessfully = "Category added successfully.";
+
+        public const string CategoryEditedSuccessfully = "Category updated successfully.";
+
+        public const string CategoryDeletedSuccessfully = "Category deleted successfully.";
+
     }
 }

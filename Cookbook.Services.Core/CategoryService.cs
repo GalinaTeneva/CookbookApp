@@ -5,7 +5,7 @@ using Cookbook.Services.Data.Category.Enums;
 using Cookbook.Services.Data.Category.Response;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-//using static Cookbook.Common.ErrorMessages;
+using static Cookbook.Common.InputValidationConstants.CategoryValidation;
 
 namespace Cookbook.Services.Core
 {
@@ -40,7 +40,9 @@ namespace Cookbook.Services.Core
                 Status = CategoryServiceResponseStatus.GeneralError
             };
 
-            if (string.IsNullOrWhiteSpace(name))
+            string trimmedName = name?.Trim() ?? string.Empty;
+
+            if (trimmedName.Length < NameMinLength || trimmedName.Length > NameMaxLength)
             {
                 response.Status = CategoryServiceResponseStatus.InvalidRequest;
                 return response;
@@ -50,7 +52,7 @@ namespace Cookbook.Services.Core
             {
                 Category newCategory = new Category
                 {
-                    Name = name.Trim()
+                    Name = trimmedName
                 };
 
                 await categoryRepository.AddAsync(newCategory);
@@ -98,6 +100,14 @@ namespace Cookbook.Services.Core
             if (categoryId <= 0)
                 return response;
 
+            string trimmedName = name?.Trim() ?? string.Empty;
+
+            if (trimmedName.Length < NameMinLength || trimmedName.Length > NameMaxLength)
+            {
+                response.Status = CategoryServiceResponseStatus.InvalidRequest;
+                return response;
+            }
+
             try
             {
                 Category? category = await categoryRepository.GetAll()
@@ -109,7 +119,7 @@ namespace Cookbook.Services.Core
                     return response;
                 }
 
-                category.Name = name.Trim();
+                category.Name = trimmedName;
 
                 await categoryRepository.SaveChangesAsync();
 
