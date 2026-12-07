@@ -26,8 +26,4 @@
     <ProjectReference Include="..\Cookbook.Web.ViewModels\Cookbook.Web.ViewModels.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Areas\Admin\Views\Shared\" />
-  </ItemGroup>
-
 </Project>

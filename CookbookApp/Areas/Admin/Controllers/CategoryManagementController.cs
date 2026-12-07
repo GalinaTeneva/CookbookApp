@@ -61,5 +61,48 @@ namespace Cookbook.Areas.Admin.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            if (id <= 0)
+                return BadRequest();
+
+            GetCategoryResponseData? category = await categoryService.GetCategoryByIdAsync(id);
+
+            if (category == null)
+                return NotFound();
+
+            EditCategoryInputModel inputModel = new EditCategoryInputModel()
+            {
+                Id = category.Id,
+                Name = category.Name,
+            };
+
+            return View(inputModel);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, EditCategoryInputModel inputModel)
+        {
+            if(id <= 0 || id != inputModel.Id)
+                return BadRequest();
+
+            if (!ModelState.IsValid)
+                return View(inputModel);
+
+            CategoryServiceStatusResponseModel statusResponse = await categoryService.EditCategoryAsync(id, inputModel.Name);
+
+            if (statusResponse.Status == CategoryServiceResponseStatus.NotFound)
+                return NotFound();
+
+            if(statusResponse.Status != CategoryServiceResponseStatus.Success)
+            {
+                ModelState.AddModelError(string.Empty, GeneralErrorMessage);
+                return View(inputModel);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

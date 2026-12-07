@@ -1,0 +1,57 @@
+﻿@model EditCategoryInputModel
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<section class="bg-light rounded-3 p-4 p-md-5 mb-4">
+    <p class="text-success fw-bold text-uppercase small mb-2">
+        Cookbook administration
+    </p>
+
+    <h1 class="display-5 fw-bold text-success mb-3">
+        Edit Category
+    </h1>
+
+    <p class="lead text-muted mb-0">
+        Update the category name to keep recipes organized.
+    </p>
+</section>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <div class="card border-0 shadow-sm rounded-3 mb-5">
+            <div class="card-body p-4 p-md-5">
+                <form asp-area="Admin"
+                      asp-controller="CategoryManagement"
+                      asp-action="Edit"
+                      asp-route-id="@Model.Id"
+                      method="post">
+
+                    <input asp-for="Id" type="hidden" />
+
+                    <partial name="_CategoryFormFields" model="Model" />
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-success">
+                            Save Changes
+                        </button>
+
+                        <a asp-area="Admin"
+                           asp-controller="CategoryManagement"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

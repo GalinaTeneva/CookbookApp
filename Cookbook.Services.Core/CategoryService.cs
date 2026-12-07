@@ -19,6 +19,19 @@ namespace Cookbook.Services.Core
             this.logger = logger;
         }
 
+        public async Task<IEnumerable<GetCategoryResponseData>> GetAllCategoriesAsync()
+        {
+            return await categoryRepository
+                .AllAsNoTracking()
+                .Select(c => new GetCategoryResponseData()
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                })
+                .OrderBy(c => c.Name)
+                .ToArrayAsync();
+        }
+
         public async Task<CategoryServiceStatusResponseModel> AddCategoryAsync(string name)
         {
             CategoryServiceStatusResponseModel response = new CategoryServiceStatusResponseModel
@@ -61,18 +74,55 @@ namespace Cookbook.Services.Core
                 .AnyAsync(c => c.Id == categoryId);
         }
 
-        public async Task<IEnumerable<GetCategoryResponseData>> GetAllCategoriesAsync()
+        public async Task<GetCategoryResponseData?> GetCategoryByIdAsync(int categoryId)
         {
             return await categoryRepository
                 .AllAsNoTracking()
-                .Select(c => new GetCategoryResponseData()
+                .Where(c => c.Id == categoryId)
+                .Select(c => new GetCategoryResponseData
                 {
                     Id = c.Id,
                     Name = c.Name
                 })
-                .OrderBy(c => c.Name)
-                .ToArrayAsync();
+                .SingleOrDefaultAsync();
         }
 
+        public async Task<CategoryServiceStatusResponseModel> EditCategoryAsync(int categoryId, string name)
+        {
+            CategoryServiceStatusResponseModel response = new CategoryServiceStatusResponseModel
+            {
+                Status = CategoryServiceResponseStatus.GeneralError
+            };
+
+            if (categoryId <= 0)
+                return response;
+
+            try
+            {
+                Category? category = await categoryRepository.GetAll()
+                    .SingleOrDefaultAsync(c => c.Id == categoryId);
+
+                if (category == null)
+                {
+                    response.Status = CategoryServiceResponseStatus.NotFound;
+                    return response;
+                }
+
+                category.Name = name.Trim();
+
+                await categoryRepository.SaveChangesAsync();
+
+                response.Status = CategoryServiceResponseStatus.Success;
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "An error occurred while editing category {CategoryId}.", categoryId);
+
+                response.Status = CategoryServiceResponseStatus.GeneralError;
+                response.ErrorMessages = new List<string> { ex.Message };
+            }
+
+            return response;
+        }
     }
 }

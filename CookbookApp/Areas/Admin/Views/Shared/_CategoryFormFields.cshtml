@@ -1,0 +1,21 @@
+﻿@model CategoryFormInputModel
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger mb-3"
+     role="alert">
+</div>
+
+<div class="mb-4">
+    <label asp-for="Name"
+           class="form-label fw-semibold">
+    </label>
+
+    <input asp-for="Name"
+           class="form-control"
+           placeholder="For example, Soups" />
+
+    <span asp-validation-for="Name"
+          class="text-danger">
+    </span>
+</div>
+

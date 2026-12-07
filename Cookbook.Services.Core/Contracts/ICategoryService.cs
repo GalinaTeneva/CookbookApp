@@ -9,5 +9,9 @@ namespace Cookbook.Services.Core.Contracts
         Task<bool> CategoryExistsAsync(int categoryId);
 
         Task<CategoryServiceStatusResponseModel> AddCategoryAsync(string name);
+
+        Task<GetCategoryResponseData?> GetCategoryByIdAsync(int categoryId);
+
+        Task<CategoryServiceStatusResponseModel> EditCategoryAsync(int categoryId, string name);
     }
 }

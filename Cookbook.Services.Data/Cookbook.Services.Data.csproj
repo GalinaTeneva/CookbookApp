@@ -10,4 +10,8 @@
     <ProjectReference Include="..\Cookbook.Common\Cookbook.Common.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Category\Request\" />
+  </ItemGroup>
+
 </Project>
