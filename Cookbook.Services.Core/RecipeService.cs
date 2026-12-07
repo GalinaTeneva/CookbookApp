@@ -11,6 +11,7 @@ using Microsoft.Extensions.Logging;
 using System.ComponentModel.DataAnnotations;
 
 using static Cookbook.Common.ErrorMessages.Ingredient;
+using static Cookbook.Common.ApplicationConstants;
 
 namespace Cookbook.Services.Core
 {
@@ -134,26 +135,8 @@ namespace Cookbook.Services.Core
 
         public async Task<IEnumerable<GetAllUserRecipesResponseData>> GetAllUserRecipesAsync(GetAllUserRecipesRequestData requestData)
         {
-            if (string.IsNullOrWhiteSpace(requestData.UserId))
-            {
-                throw new ArgumentException("UserId can not be null or empty", nameof(requestData.UserId));
-            }
 
-            IQueryable<Recipe> query = recipeRepository
-                .AllAsNoTracking()
-                .Where(r => r.UserId == requestData.UserId);
-
-            string? recipeName = requestData.RecipeName?.Trim();
-            string? categoryName = requestData.CategoryName?.Trim();
-
-            if (!string.IsNullOrWhiteSpace(recipeName))
-                query = query.Where(r => r.Title.Contains(recipeName));
-
-            if (!string.IsNullOrWhiteSpace(categoryName))
-                query = query.Where(r => r.Category.Name.Contains(categoryName));
-
-
-            IEnumerable<GetAllUserRecipesResponseData> responseData = await query
+            IEnumerable<GetAllUserRecipesResponseData> responseData = await GetFilteredUserRecipesQuery(requestData)
                 .OrderBy(r => r.Id)
                 .Select(r => new GetAllUserRecipesResponseData
                 {
@@ -272,6 +255,39 @@ namespace Cookbook.Services.Core
             return deleteRecipe;
         }
 
+        public async Task<PagedRecipesResponseData> GetPagedUserRecipesAsync(GetAllUserRecipesRequestData requestData, int pageNumber)
+        {
+            IQueryable<Recipe> query = GetFilteredUserRecipesQuery(requestData);
+
+            int totalRecipes = await query.CountAsync();
+            int totalPages = (int)Math.Ceiling(totalRecipes / (double)EntitiesPerPage);
+            int currentPage = Math.Clamp(pageNumber, 1, Math.Max(1, totalPages));
+
+            GetAllUserRecipesResponseData[] recipes = await query
+                .OrderByDescending(r => r.CreatedOn)
+                .ThenBy(r => r.Category.Name)
+                .ThenBy(r => r.Id)
+                .Skip((currentPage - 1) * EntitiesPerPage)
+                .Take(EntitiesPerPage)
+                .Select(r => new GetAllUserRecipesResponseData
+                {
+                    Id = r.Id,
+                    Title = r.Title,
+                    ImageUrl = r.ImageUrl,
+                    CreatedOn = r.CreatedOn,
+                    CategoryName = r.Category.Name
+                })
+                .ToArrayAsync();
+
+            return new PagedRecipesResponseData
+            {
+                Recipes = recipes,
+                TotalRecipes = totalRecipes,
+                CurrentPage = currentPage,
+                TotalPages = totalPages
+            };
+        }
+
         public Task<bool> IsUserCreatorAsync(RecipeAccessRequestData requestData)
         {
             return recipeRepository
@@ -372,5 +388,27 @@ namespace Cookbook.Services.Core
             }
         }
 
+        private IQueryable<Recipe> GetFilteredUserRecipesQuery(GetAllUserRecipesRequestData requestData)
+        {
+            if (string.IsNullOrWhiteSpace(requestData.UserId))
+            {
+                throw new ArgumentException("UserId can not be null or empty", nameof(requestData.UserId));
+            }
+
+            IQueryable<Recipe> query = recipeRepository
+                .AllAsNoTracking()
+                .Where(r => r.UserId == requestData.UserId);
+
+            string? recipeName = requestData.RecipeName?.Trim();
+            string? categoryName = requestData.CategoryName?.Trim();
+
+            if (!string.IsNullOrWhiteSpace(recipeName))
+                query = query.Where(r => r.Title.Contains(recipeName));
+
+            if (!string.IsNullOrWhiteSpace(categoryName))
+                query = query.Where(r => r.Category.Name.Contains(categoryName));
+
+            return query;
+        }
     }
 }

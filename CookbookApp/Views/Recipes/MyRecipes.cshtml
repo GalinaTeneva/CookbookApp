@@ -18,8 +18,8 @@
                     </h1>
 
                     <span class="badge rounded-pill bg-success">
-                        @Model.Recipes.Count
-                        @(Model.Recipes.Count == 1 ? "recipe" : "recipes")
+                        @Model.TotalRecipes
+                        @(Model.TotalRecipes == 1 ? "recipe" : "recipes")
                     </span>
                 </div>
 
@@ -46,6 +46,7 @@
           class="border rounded-3 p-4 mb-4"
           role="search"
           aria-label="Search recipes">
+          <input type="hidden" name="pageNumber" value="1" />
         <div class="row g-3 align-items-end">
             <div class="col-md-4">
                 <label asp-for="RecipeName" class="form-label">
@@ -171,4 +172,62 @@
         }
     </div>
 
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4" aria-label="Recipe pagination">
+            <ul class="pagination justify-content-center align-items-center flex-wrap">
+                @if (Model.HasPreviousPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-controller="Recipes"
+                           asp-action="MyRecipes"
+                           asp-route-pageNumber="@(Model.CurrentPage - 1)"
+                           asp-route-recipeName="@Model.RecipeName"
+                           asp-route-categoryName="@Model.CategoryName"
+                           rel="prev">
+                            Previous
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link" aria-disabled="true">
+                            Previous
+                        </span>
+                    </li>
+                }
+
+                <li class="page-item">
+                    <span class="page-link text-body" aria-current="page">
+                        Page @Model.CurrentPage of @Model.TotalPages
+                    </span>
+                </li>
+
+                @if (Model.HasNextPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-controller="Recipes"
+                           asp-action="MyRecipes"
+                           asp-route-pageNumber="@(Model.CurrentPage + 1)"
+                           asp-route-recipeName="@Model.RecipeName"
+                           asp-route-categoryName="@Model.CategoryName"
+                           rel="next">
+                            Next
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link" aria-disabled="true">
+                            Next
+                        </span>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
 </section>

@@ -21,5 +21,7 @@ namespace Cookbook.Services.Core.Contracts
         Task<DeleteRecipeResponseData?> GetRecipeDeleteDetailsAsync(RecipeAccessRequestData accessRequestData);
 
         Task<RecipeServiceStatusResponseModel> DeleteRecipeAsync(RecipeAccessRequestData accessRequestData);
+
+        Task<PagedRecipesResponseData> GetPagedUserRecipesAsync(GetAllUserRecipesRequestData requestData, int pageNumber);
     }
 }

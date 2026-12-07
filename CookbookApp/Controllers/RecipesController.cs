@@ -81,7 +81,7 @@ namespace Cookbook.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> MyRecipes(string? recipeName, string? categoryName)
+        public async Task<IActionResult> MyRecipes(string? recipeName, string? categoryName, int pageNumber = 1)
         {
             string? userId = GetUserId();
             if (userId == null)
@@ -96,15 +96,16 @@ namespace Cookbook.Controllers
 
             try
             {
-                IEnumerable<GetAllUserRecipesResponseData> recipes = await recipeService.GetAllUserRecipesAsync(requestData);
+                PagedRecipesResponseData result = await recipeService.GetPagedUserRecipesAsync(requestData, pageNumber);
 
                 RecipeSearchViewModel viewModel = new RecipeSearchViewModel
                 {
                     RecipeName = requestData.RecipeName,
                     CategoryName = requestData.CategoryName,
-                    Recipes = recipes
-                    .OrderByDescending(r => r.CreatedOn)
-                    .ThenBy(r => r.CategoryName)
+                    TotalRecipes  = result.TotalRecipes,
+                    CurrentPage = result.CurrentPage,
+                    TotalPages = result.TotalPages,
+                    Recipes = result.Recipes
                     .Select(r => new MyRecipesViewModel
                     {
                         Id = r.Id,

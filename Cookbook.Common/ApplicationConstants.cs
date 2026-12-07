@@ -13,5 +13,7 @@
         public const string SuccessNotificationKey = "SuccessMessage";
         public const string WarningNotificationKey = "WarningMessage";
         public const string ErrorNotificationKey = "ErrorMessage";
+
+        public const int EntitiesPerPage = 9;
     }
 }
