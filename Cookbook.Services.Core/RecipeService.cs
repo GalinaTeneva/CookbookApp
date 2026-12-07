@@ -139,9 +139,22 @@ namespace Cookbook.Services.Core
                 throw new ArgumentException("UserId can not be null or empty", nameof(requestData.UserId));
             }
 
-            IEnumerable<GetAllUserRecipesResponseData> responseData = await recipeRepository
+            IQueryable<Recipe> query = recipeRepository
                 .AllAsNoTracking()
-                .Where(r => r.UserId == requestData.UserId)
+                .Where(r => r.UserId == requestData.UserId);
+
+            string? recipeName = requestData.RecipeName?.Trim();
+            string? categoryName = requestData.CategoryName?.Trim();
+
+            if (!string.IsNullOrWhiteSpace(recipeName))
+                query = query.Where(r => r.Title.Contains(recipeName));
+
+            if (!string.IsNullOrWhiteSpace(categoryName))
+                query = query.Where(r => r.Category.Name.Contains(categoryName));
+
+
+            IEnumerable<GetAllUserRecipesResponseData> responseData = await query
+                .OrderBy(r => r.Id)
                 .Select(r => new GetAllUserRecipesResponseData
                 {
                     Id = r.Id,
@@ -150,7 +163,6 @@ namespace Cookbook.Services.Core
                     CreatedOn = r.CreatedOn,
                     CategoryName = r.Category.Name
                 })
-                .OrderBy(r => r.Id)
                 .ToArrayAsync();
 
             return responseData;

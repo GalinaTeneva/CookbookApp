@@ -37,7 +37,7 @@ namespace Cookbook.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories", t =>
+                    b.ToTable("Categories", null, t =>
                         {
                             t.HasComment("Stores categories used to classify recipes.");
                         });
@@ -93,7 +93,7 @@ namespace Cookbook.Data.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Ingredients", t =>
+                    b.ToTable("Ingredients", null, t =>
                         {
                             t.HasComment("Stores ingredients used for recipes.");
                         });
@@ -209,7 +209,7 @@ namespace Cookbook.Data.Migrations
                     b.HasIndex("UserId", "PlannedDate", "RecipeId")
                         .IsUnique();
 
-                    b.ToTable("PlannedMeal", t =>
+                    b.ToTable("PlannedMeal", null, t =>
                         {
                             t.HasComment("Stores recipes scheduled for specific dates.");
                         });
@@ -283,7 +283,7 @@ namespace Cookbook.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Recipes", t =>
+                    b.ToTable("Recipes", null, t =>
                         {
                             t.HasComment("Stores users' personal recipes.");
                         });
@@ -338,7 +338,7 @@ namespace Cookbook.Data.Migrations
 
                     b.HasIndex("IngredientId");
 
-                    b.ToTable("RecipesIngredients", t =>
+                    b.ToTable("RecipesIngredients", null, t =>
                         {
                             t.HasComment("Associates recipes with ingredients and stores the quantity of each ingredient used.");
                         });

@@ -80,7 +80,8 @@ namespace Cookbook.Controllers
             }
         }
 
-        public async Task<IActionResult> MyRecipes()
+        [HttpGet]
+        public async Task<IActionResult> MyRecipes(string? recipeName, string? categoryName)
         {
             string? userId = GetUserId();
             if (userId == null)
@@ -88,17 +89,23 @@ namespace Cookbook.Controllers
 
             GetAllUserRecipesRequestData requestData = new GetAllUserRecipesRequestData()
             {
-                UserId = userId
+                UserId = userId,
+                RecipeName = recipeName,
+                CategoryName = categoryName
             };
 
             try
             {
-                IEnumerable<GetAllUserRecipesResponseData> userRecipesResponseData = await recipeService.GetAllUserRecipesAsync(requestData);
+                IEnumerable<GetAllUserRecipesResponseData> recipes = await recipeService.GetAllUserRecipesAsync(requestData);
 
-                IEnumerable<MyRecipesViewModel> userRecipesVieModel = userRecipesResponseData
+                RecipeSearchViewModel viewModel = new RecipeSearchViewModel
+                {
+                    RecipeName = requestData.RecipeName,
+                    CategoryName = requestData.CategoryName,
+                    Recipes = recipes
                     .OrderByDescending(r => r.CreatedOn)
                     .ThenBy(r => r.CategoryName)
-                    .Select(r => new MyRecipesViewModel()
+                    .Select(r => new MyRecipesViewModel
                     {
                         Id = r.Id,
                         Title = r.Title,
@@ -106,9 +113,10 @@ namespace Cookbook.Controllers
                         ImageUrl = r.ImageUrl,
                         CategoryName = r.CategoryName
                     })
-                    .ToArray();
+                    .ToArray()
+                };
 
-                return View(userRecipesVieModel);
+                return View(viewModel);
             }
             catch (ArgumentException ae)
             {
