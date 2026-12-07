@@ -15,5 +15,9 @@
         public const string RoleRemovedSuccessfully = "User role removed successfully!";
 
         public const string UserDeletedSuccessfully = "User deleted successfully!";
+
+        public const string CategoryCanNotBeDeleted = "This category cannot be deleted.";
+
+        public const string InvalidCategoryInformation = "The category information is invalid.";
     }
 }

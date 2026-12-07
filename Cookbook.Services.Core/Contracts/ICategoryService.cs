@@ -13,5 +13,7 @@ namespace Cookbook.Services.Core.Contracts
         Task<GetCategoryResponseData?> GetCategoryByIdAsync(int categoryId);
 
         Task<CategoryServiceStatusResponseModel> EditCategoryAsync(int categoryId, string name);
+
+        Task<CategoryServiceStatusResponseModel> DeleteCategoryAsync(int categoryId);
     }
 }

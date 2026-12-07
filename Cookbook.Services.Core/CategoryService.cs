@@ -5,6 +5,7 @@ using Cookbook.Services.Data.Category.Enums;
 using Cookbook.Services.Data.Category.Response;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+//using static Cookbook.Common.ErrorMessages;
 
 namespace Cookbook.Services.Core
 {
@@ -117,6 +118,57 @@ namespace Cookbook.Services.Core
             catch (Exception ex)
             {
                 logger.LogError(ex, "An error occurred while editing category {CategoryId}.", categoryId);
+
+                response.Status = CategoryServiceResponseStatus.GeneralError;
+                response.ErrorMessages = new List<string> { ex.Message };
+            }
+
+            return response;
+        }
+
+        public async Task<CategoryServiceStatusResponseModel> DeleteCategoryAsync(int categoryId)
+        {
+            CategoryServiceStatusResponseModel response = new CategoryServiceStatusResponseModel
+            {
+                Status = CategoryServiceResponseStatus.GeneralError
+            };
+
+            if(categoryId <= 0)
+            {
+                response.Status = CategoryServiceResponseStatus.InvalidRequest;
+                return response;
+            }
+
+            try
+            {
+                Category? category = await categoryRepository
+                    .GetAll()
+                    .SingleOrDefaultAsync(c => c.Id == categoryId);
+
+                if(category == null)
+                {
+                    response.Status = CategoryServiceResponseStatus.NotFound;
+                    return response;
+                }
+
+                bool isInUse = await categoryRepository
+                    .AllAsNoTracking()
+                    .AnyAsync(c => c.Id == categoryId && c.Recipes.Any());
+
+                if(isInUse)
+                {
+                    response.Status = CategoryServiceResponseStatus.InvalidRequest;
+                    return response;
+                }
+
+                categoryRepository.Remove(category);
+                await categoryRepository.SaveChangesAsync();
+
+                response.Status = CategoryServiceResponseStatus.Success;
+            }
+            catch(Exception ex)
+            {
+                logger.LogError(ex, "An error occurred while deleting category {CategoryId}.", categoryId);
 
                 response.Status = CategoryServiceResponseStatus.GeneralError;
                 response.ErrorMessages = new List<string> { ex.Message };

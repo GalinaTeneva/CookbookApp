@@ -5,6 +5,7 @@ using Cookbook.Services.Data.Category.Response;
 using Microsoft.AspNetCore.Mvc;
 
 using static Cookbook.Common.ErrorMessages;
+using static Cookbook.Common.NotificationMessages;
 
 namespace Cookbook.Areas.Admin.Controllers
 {
@@ -49,7 +50,7 @@ namespace Cookbook.Areas.Admin.Controllers
 
             if (statusResponse.Status == CategoryServiceResponseStatus.InvalidRequest)
             {
-                ModelState.AddModelError(string.Empty, "The category information is invalid.");
+                ModelState.AddModelError(string.Empty, InvalidCategoryInformation);
                 return View(inputModel);
             }
 
@@ -103,6 +104,67 @@ namespace Cookbook.Areas.Admin.Controllers
             }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete (int id)
+        {
+            if(id <= 0)
+            return BadRequest();
+
+            GetCategoryResponseData? category = await categoryService.GetCategoryByIdAsync(id);
+
+            if (category == null)
+                return NotFound();
+
+            CategoryManagementEntryViewModel viewModel = new CategoryManagementEntryViewModel
+            {
+                Id = category.Id,
+                Name = category.Name
+            };
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [ActionName(nameof(Delete))]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            if (id <= 0)
+                return BadRequest();
+
+            GetCategoryResponseData? category = await categoryService.GetCategoryByIdAsync(id);
+
+            if (category == null)
+                return NotFound();
+
+            CategoryServiceStatusResponseModel statusResponse = await categoryService.DeleteCategoryAsync(id);
+
+            //if (statusResponse.Status == CategoryServiceResponseStatus.NotFound)
+            //    return NotFound();
+
+
+            if (statusResponse.Status == CategoryServiceResponseStatus.Success)
+                return RedirectToAction(nameof(Index));
+            
+
+            CategoryManagementEntryViewModel viewModel = new CategoryManagementEntryViewModel
+            {
+                Id = category.Id,
+                Name = category.Name
+            };
+
+            if(statusResponse.Status == CategoryServiceResponseStatus.InvalidRequest)
+            {
+                ModelState.AddModelError(string.Empty, CategoryCanNotBeDeleted);
+            }
+
+            if(statusResponse.Status == CategoryServiceResponseStatus.GeneralError)
+            {
+                ModelState.AddModelError(string.Empty, GeneralErrorMessage);
+            }
+
+            return View(nameof(Delete), viewModel);
         }
     }
 }
