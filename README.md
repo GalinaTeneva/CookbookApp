@@ -1,6 +1,6 @@
 # 🚀 Cookbook App
 
-> Web application for creating and managing personal recipes.
+> Web application for managing personal recipes, planning meals, and administering users and recipe categories.
 
 ![.NET Version](https://img.shields.io/badge/.NET-8.0-purple)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-8.0-blue)
@@ -22,7 +22,7 @@
 
 ## 📖 About the Project
 
-CookbookApp helps users keep their favorite recipes organized in a personal digital cookbook. Registered users can create recipes, specify ingredients and quantities, write cooking instructions, and organize recipes by category.
+CookbookApp helps users keep their favorite recipes organized in a personal digital cookbook. Registered users can create recipes, specify ingredients and quantities, write cooking instructions, organize recipes by category, and schedule recipes in a personal meal plan. Administrators have a dedicated area for managing shared recipe categories, user roles, and user accounts.
 
 The application uses a layered architecture to separate the web interface, business logic, data access, and domain models. Recipe management is restricted to authenticated users, with ownership checks protecting access to individual recipes.
 
@@ -124,7 +124,7 @@ If `dotnet ef` is not already available, install the EF Core 8 tool:
 dotnet tool install --global dotnet-ef --version 8.0.31
 ```
 
-If a gobal installation already exists and needs to be aligned with this project, use:
+If a global installation already exists and needs to be aligned with this project, use:
 ```bash
 dotnet tool update --global dotnet-ef --version 8.0.31
 ```
@@ -175,11 +175,58 @@ Swagger is available in Development at: `https://localhost:7254/swagger`
 
 ## 💻 Usage
 
+### Registration and Recipes
+
 1. Open `https://localhost:7254` and register at `/Identity/Account/Register`, or log in at `/Identity/Account/Login`.
 2. Visit `/Recipes` for your cookbook overview, including recipe totals, category counts, and your latest recipe.
 3. Open `/Recipes/MyRecipes` to browse your collection, or `/Recipes/Add` to create a recipe.
 4. Enter a title, select a category, and enter ingredients and cooking instruction steps. Description and image URL are optional.
 5. Use the recipe actions to view details, edit, or delete your own recipes. Other users' recipes are not accessible from your account.
+
+### Meal Plans
+
+Meal planning requires a signed-in account and uses recipes from your own cookbook.
+
+1. Open `/Recipes/MyRecipes` and view the details of the recipe you want to cook.
+2. In **Make it a meal**, select a date under **When would you like to cook this?** The date defaults to today.
+3. Wait for the selected date's planning status to load, then click **Plan This Meal**.
+4. Open `/Plans` to view **My Planned Meals**. Meals are grouped by date in chronological order, with their category, title, optional description, and a **View Recipe** link.
+5. To cancel a meal, open its recipe with **View Recipe**, select the date on which it is planned, and click **Cancel Planned Meal**. Return to `/Plans` to see the updated list.
+6. To move a meal to another date, cancel it on the original date, then select the new date and click **Plan This Meal**.
+
+The same recipe can be planned on multiple dates, but only once per date for your account. When it is already planned for the selected date, **Cancel Planned Meal** replaces **Plan This Meal**. Multiple different recipes can be planned for the same day. Cancelling a planned meal does not delete the recipe.
+
+### Admin Area
+
+#### Access the Dashboard
+
+1. Sign in at `/Identity/Account/Login` using the administrator email and password configured under `UserSeed:AdminAccount` in [Configure seed accounts](#4-configure-seed-accounts).
+2. Open `/Admin/Home/Index` to access the administration dashboard.
+3. Choose **Manage Categories** or **Manage Users**. Use **Back to Dashboard** on either management page to return.
+
+The Admin area requires the `Admin` role; registering a normal account does not grant administrator access. The dashboard also provides links back to your cookbook and meal plans.
+
+#### Manage Categories
+
+Open **Manage Categories** from the dashboard, or go to `/Admin/CategoryManagement`.
+
+1. Review the existing categories in the list.
+2. To create one, click **Add Category**, enter a category name, and submit the form.
+3. To rename one, click **Edit** beside the category, update its name, and submit the form.
+4. To remove one, click **Delete**, review the confirmation page, and click **Delete Category**. Choose **Cancel** to keep it.
+
+A category used by any recipe cannot be deleted. Category deletion cannot be undone.
+
+#### Manage Users and Roles
+
+Open **Manage Users** from the dashboard, or go to `/Admin/UserManagement`. The table lists account email addresses and their assigned roles.
+
+1. To grant a role to a non-admin account, select it from that user's role dropdown and click **Assign**. The default application roles are `User` and `Admin`.
+2. To remove a role, select that role in the same dropdown and click **Remove**.
+3. To delete a non-admin account, click **Delete** in its row. This submits the deletion immediately; there is no separate confirmation page.
+
+Rows for accounts with the `Admin` role display **Cannot edit Admin**. Granting `Admin` makes that account no longer editable through this interface.
+The page manages existing accounts; create new accounts through the registration page.
 
 ---
 
