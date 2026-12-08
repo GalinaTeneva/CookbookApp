@@ -8,6 +8,9 @@
     <Project Path="Cookbook.Services.Core/Cookbook.Services.Core.csproj" Id="defd144b-babd-40e2-ad21-efe57270cb42" />
     <Project Path="Cookbook.Services.Data/Cookbook.Services.Data.csproj" Id="2bc2c62e-965a-4578-bb53-4e6c24d4d180" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Cookbook.Services.Tests/Cookbook.Services.Tests.csproj" Id="121047ff-2139-479e-8a96-1d04dd2355ed" />
+  </Folder>
   <Folder Name="/Web/">
     <Project Path="Cookbook.Web.Infrastructure/Cookbook.Web.Infrastructure.csproj" Id="d53cfad6-292c-490f-b791-5de1dcaea4af" />
     <Project Path="Cookbook.Web.ViewModels/Cookbook.Web.ViewModels.csproj" Id="079c252a-7805-4270-b491-09e41ba06b9d" />
